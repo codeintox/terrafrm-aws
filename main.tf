@@ -62,7 +62,7 @@ resource "aws_vpc_security_group_ingress_rule" "allow_tls_ipv4_ssh" {
 
 resource "aws_vpc_security_group_egress_rule" "allow_all_traffic_ipv4" {
   security_group_id = aws_security_group.thisnet_SG.id
-  cidr_ipv4         = var.ip_range
+  cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "-1" # semantically equivalent to all ports
 }
 
@@ -92,5 +92,5 @@ resource "aws_instance" "example_server_2" {
   }
   vpc_security_group_ids = [aws_security_group.thisnet_SG.id]
   subnet_id = aws_subnet.thisnet_sub_2.id
-  user_data = base64encode(file("mydata1.sh"))
+  user_data = file("${path.module}/mydata1.sh")
 }
